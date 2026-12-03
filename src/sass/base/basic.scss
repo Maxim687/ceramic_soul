@@ -1,0 +1,138 @@
+@use "/src/sass/base/variables.scss" as *;
+
+h1,
+h2,
+h3,
+h4,
+h5,
+figure,
+p,
+ol,
+ul {
+    margin: 0;
+}
+
+ol[role="list"],
+ul[role="list"] {
+    list-style: none;
+    padding-inline: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+img {
+    display: block;
+    max-inline-size: 100%;
+}
+
+html {
+    font-family: "Barlow", sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: $light;
+}
+
+.container {
+    width: 100%;
+    padding: 0 10px;
+}
+
+$dark: #232323;
+$light: #fafafa;
+$ui-active: #d9d9d9;
+$accent: #b25cff; // як колір посилання "terms"
+
+.toast {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    max-width: 360px;
+    padding: 18px 22px;
+
+    background: $light;
+    color: $dark;
+
+    border: 1px solid $dark;
+    border-left: 4px solid transparent;
+
+    box-shadow: 0 12px 32px rgba(35, 35, 35, 0.08);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+
+    transition: 0.3s ease;
+    z-index: 1000;
+
+    &.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    &.success {
+        border-left-color: #4caf50;
+    }
+
+    &.error {
+        border-left-color: #d64a4a;
+    }
+
+    &__icon {
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    &__text {
+        flex: 1;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    &__close {
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        color: $dark;
+        font-size: 20px;
+        transition: opacity 0.2s;
+
+        &:hover {
+            opacity: 0.6;
+        }
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .container {
+        max-width: 720px;
+        padding: 0;
+        margin: 0 auto;
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+}
+
+@media screen and (min-width: 1920px) {
+    .container {
+        max-width: 1440px;
+    }
+}
